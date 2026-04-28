@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Driver Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <h1>🚚 Delivery Driver Simulator</h1>
+            <p class="subtitle">Real-Life Delivery Experience</p>
+            <button id="start-btn" class="menu-btn">Start Game</button>
+            <button id="tutorial-btn" class="menu-btn">Tutorial</button>
+            <button id="stats-btn" class="menu-btn">Career Stats</button>
+        </div>
+
+        <!-- Tutorial Screen -->
+        <div id="tutorial-screen" class="screen">
+            <h2>How to Play</h2>
+            <div class="tutorial-content">
+                <p>📦 <strong>Accept Orders:</strong> Click on incoming delivery requests</p>
+                <p>🗺️ <strong>Navigate:</strong> Use arrow keys or WASD to drive</p>
+                <p>⏱️ <strong>Time Management:</strong> Deliver before the timer runs out</p>
+                <p>⭐ <strong>Customer Satisfaction:</strong> On-time deliveries earn better ratings</p>
+                <p>⛽ <strong>Fuel Management:</strong> Watch your fuel gauge and refuel when needed</p>
+                <p>💰 <strong>Earnings:</strong> Earn money for successful deliveries</p>
+            </div>
+            <button id="back-from-tutorial" class="menu-btn">Back to Menu</button>
+        </div>
+
+        <!-- Stats Screen -->
+        <div id="stats-screen" class="screen">
+            <h2>Career Statistics</h2>
+            <div id="stats-content">
+                <div class="stat-item">
+                    <span class="stat-label">Total Deliveries:</span>
+                    <span id="total-deliveries">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Successful Deliveries:</span>
+                    <span id="successful-deliveries">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Late Deliveries:</span>
+                    <span id="late-deliveries">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total Earnings:</span>
+                    <span id="total-earnings">$0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Average Rating:</span>
+                    <span id="average-rating">0.0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total Distance:</span>
+                    <span id="total-distance">0 km</span>
+                </div>
+            </div>
+            <button id="back-from-stats" class="menu-btn">Back to Menu</button>
+            <button id="reset-stats" class="menu-btn danger">Reset Stats</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <!-- HUD -->
+            <div id="hud">
+                <div class="hud-section">
+                    <div class="hud-item">
+                        <span class="hud-icon">💰</span>
+                        <span id="money-display">$50</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-icon">⭐</span>
+                        <span id="rating-display">5.0</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-icon">📦</span>
+                        <span id="orders-completed">0/0</span>
+                    </div>
+                </div>
+                <div class="hud-section">
+                    <div class="hud-item">
+                        <span class="hud-icon">⛽</span>
+                        <div class="fuel-bar">
+                            <div id="fuel-level" class="fuel-fill"></div>
+                        </div>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-icon">⏱️</span>
+                        <span id="current-timer">--:--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Canvas -->
+            <canvas id="game-canvas"></canvas>
+
+            <!-- Order Panel -->
+            <div id="order-panel">
+                <h3>📋 Available Orders</h3>
+                <div id="orders-list"></div>
+            </div>
+
+            <!-- Active Delivery Info -->
+            <div id="active-delivery">
+                <h3>🎯 Current Delivery</h3>
+                <div id="delivery-info">No active delivery</div>
+                <div id="delivery-progress"></div>
+            </div>
+
+            <!-- Notifications -->
+            <div id="notifications"></div>
+
+            <!-- Pause Menu -->
+            <div id="pause-menu" class="overlay">
+                <h2>Paused</h2>
+                <button id="resume-btn" class="menu-btn">Resume</button>
+                <button id="quit-btn" class="menu-btn">Quit to Menu</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="screen">
+            <h2>Day Complete!</h2>
+            <div id="day-summary">
+                <div class="summary-item">
+                    <span>Deliveries Made:</span>
+                    <span id="day-deliveries">0</span>
+                </div>
+                <div class="summary-item">
+                    <span>On-Time Rate:</span>
+                    <span id="day-ontime">0%</span>
+                </div>
+                <div class="summary-item">
+                    <span>Day's Earnings:</span>
+                    <span id="day-earnings">$0</span>
+                </div>
+                <div class="summary-item">
+                    <span>Rating Change:</span>
+                    <span id="day-rating">0.0</span>
+                </div>
+            </div>
+            <button id="next-day-btn" class="menu-btn">Next Day</button>
+            <button id="menu-from-gameover" class="menu-btn">Main Menu</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
